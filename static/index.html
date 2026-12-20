@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КомфортОтдых — Панель управления</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315181C'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23E6E8EB' stroke-width='2'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%234BA39C' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23E6E8EB'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop hidden" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Основная навигация">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">КомфортОтдых</div>
+          <div class="brand-sub">Рабочий кабинет</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Разделы">
+        <div class="nav-group-label">Разделы</div>
+        <button class="nav-item active" data-tab="overview" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Обзор</span>
+        </button>
+        <button class="nav-item" data-tab="bookings" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="m9 16 2 2 4-4"></path>
+          </svg>
+          <span>Бронирования</span>
+          <span class="nav-count" id="badge-bookings">0</span>
+        </button>
+        <button class="nav-item" data-tab="tours" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+          </svg>
+          <span>Туры</span>
+          <span class="nav-count" id="badge-tours">0</span>
+        </button>
+        <button class="nav-item" data-tab="clients" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Клиенты</span>
+          <span class="nav-count" id="badge-clients">0</span>
+        </button>
+        <button class="nav-item" data-tab="countries" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Страны</span>
+          <span class="nav-count" id="badge-countries">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="nav-group-label">API</div>
+        <a class="api-link" href="/docs" target="_blank" rel="noopener">
+          <span>Swagger UI</span>
+          <span class="api-path">/docs</span>
+        </a>
+        <a class="api-link" href="/redoc" target="_blank" rel="noopener">
+          <span>ReDoc</span>
+          <span class="api-path">/redoc</span>
+        </a>
+        <a class="api-link" href="/openapi.json" target="_blank" rel="noopener">
+          <span>OpenAPI</span>
+          <span class="api-path">JSON</span>
+        </a>
+        <div class="api-status" id="api-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Сервер онлайн</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Открыть меню">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 id="page-title">Обзор</h1>
+            <p class="page-subtitle" id="page-subtitle">Выручка, загрузка туров и ближайшие вылеты</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+
+      <main class="content">
+        <section class="tab-panel active" id="tab-overview">
+          <div class="metrics-strip" id="kpi-grid" aria-label="Ключевые показатели"></div>
+
+          <div class="overview-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Выручка по странам</h2>
+                  <p class="panel-sub">Подтверждённые бронирования</p>
+                </div>
+                <button class="btn btn-quiet btn-sm" type="button" data-go-tab="countries">Все страны</button>
+              </div>
+              <div class="bar-chart" id="top-countries-chart"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Статусы заявок</h2>
+                  <p class="panel-sub">Распределение всех бронирований</p>
+                </div>
+                <button class="btn btn-quiet btn-sm" type="button" data-go-tab="bookings">К заявкам</button>
+              </div>
+              <div class="breakdown-wrap" id="bookings-breakdown"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Ближайшие вылеты</h2>
+                <p class="panel-sub">Активные туры по дате отправления</p>
+              </div>
+              <button class="btn btn-quiet btn-sm" type="button" data-go-tab="tours">Все туры</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Тур</th>
+                    <th>Страна</th>
+                    <th>Даты</th>
+                    <th class="text-right">Места</th>
+                    <th class="text-right">Цена</th>
+                    <th>Статус</th>
+                  </tr>
+                </thead>
+                <tbody id="upcoming-tours-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-countries">
+          <div class="filter-bar">
+            <div class="search-field search-grow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="countries-search" aria-label="Поиск по странам" placeholder="Название, ISO-код или описание" />
+            </div>
+            <select id="countries-region" aria-label="Регион">
+              <option value="">Все регионы</option>
+            </select>
+            <select id="countries-visa" aria-label="Визовый режим">
+              <option value="">Любая виза</option>
+              <option value="false">Без визы</option>
+              <option value="true">Нужна виза</option>
+            </select>
+            <button class="btn btn-quiet" id="countries-reset" type="button">Сбросить</button>
+          </div>
+
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Страна</th>
+                    <th>Код</th>
+                    <th>Регион</th>
+                    <th>Виза</th>
+                    <th>Валюта</th>
+                    <th class="text-right">Туры</th>
+                    <th class="text-right">Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="countries-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-clients">
+          <div class="filter-bar">
+            <div class="search-field search-grow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="clients-search" aria-label="Поиск по клиентам" placeholder="ФИО, телефон, email или номер паспорта" />
+            </div>
+            <button class="btn btn-quiet" id="clients-reset" type="button">Сбросить</button>
+          </div>
+
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Клиент</th>
+                    <th>Телефон</th>
+                    <th>Email</th>
+                    <th>Паспорт</th>
+                    <th class="text-right">Заявки</th>
+                    <th class="text-right">Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-tours">
+          <div class="filter-bar filter-bar-tours">
+            <div class="filter-row">
+              <div class="search-field search-grow">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="tours-search" aria-label="Поиск по турам" placeholder="Название тура или город" />
+              </div>
+              <select id="tours-country" aria-label="Страна">
+                <option value="">Все страны</option>
+              </select>
+              <select id="tours-status" aria-label="Статус тура">
+                <option value="">Все статусы</option>
+                <option value="active">Активные</option>
+                <option value="sold_out">Распроданные</option>
+                <option value="archived">В архиве</option>
+              </select>
+              <select id="tours-sort" aria-label="Сортировка">
+                <option value="start_date:asc">Ближайшие даты</option>
+                <option value="price:asc">Сначала дешевле</option>
+                <option value="price:desc">Сначала дороже</option>
+                <option value="available_seats:desc">Больше мест</option>
+              </select>
+            </div>
+            <div class="filter-row filter-row-secondary">
+              <div class="price-range">
+                <input type="number" id="tours-min-price" aria-label="Минимальная цена в рублях" placeholder="Цена от, ₽" min="0" step="5000" />
+                <span class="range-sep" aria-hidden="true">—</span>
+                <input type="number" id="tours-max-price" aria-label="Максимальная цена в рублях" placeholder="до, ₽" min="0" step="5000" />
+              </div>
+              <div class="filter-row-right">
+                <span class="results-count" id="tours-count"></span>
+                <button class="btn btn-quiet btn-sm" id="tours-reset" type="button">Сбросить фильтры</button>
+                <div class="view-toggle" role="group" aria-label="Вид отображения">
+                  <button class="view-btn active" id="view-cards-btn" type="button" title="Карточки" aria-label="Показать карточками" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                  </button>
+                  <button class="view-btn" id="view-table-btn" type="button" title="Таблица" aria-label="Показать таблицей" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tours-cards-view" class="tours-grid"></div>
+          <div id="tours-table-view" class="panel hidden">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Тур</th>
+                    <th>Направление</th>
+                    <th>Даты</th>
+                    <th class="text-right">Места</th>
+                    <th class="text-right">Цена</th>
+                    <th>Статус</th>
+                    <th class="text-right">Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="tours-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-bookings">
+          <div class="filter-bar">
+            <div class="search-field search-grow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="bookings-search" aria-label="Поиск по бронированиям" placeholder="Клиент, email, тур или страна" />
+            </div>
+            <select id="bookings-status" aria-label="Статус бронирования">
+              <option value="">Все статусы</option>
+              <option value="pending">Ожидает подтверждения</option>
+              <option value="confirmed">Подтверждено</option>
+              <option value="cancelled">Отменено</option>
+            </select>
+            <button class="btn btn-quiet" id="bookings-reset" type="button">Сбросить</button>
+          </div>
+
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>№</th>
+                    <th>Клиент</th>
+                    <th>Тур</th>
+                    <th class="text-right">Туристы</th>
+                    <th class="text-right">Сумма</th>
+                    <th>Статус</th>
+                    <th class="text-right">Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" id="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Заголовок</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Закрыть окно">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
